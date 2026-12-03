@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <title>Meterline | Building energy</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="styles.css">
+  <script defer src="meterline.js"></script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="frame site-bar">
+      <div class="wordmark">
+        <svg viewBox="0 0 32 32" width="32" height="32" aria-hidden="true">
+          <rect x="1" y="1" width="30" height="30" fill="none" stroke="currentColor" stroke-width="1.5"/>
+          <path d="M17.5 6.5 10 17h5.2l-1.1 8.5L22 14.4h-5.3z" fill="currentColor"/>
+        </svg>
+        Meterline
+      </div>
+      <div class="site-context">
+        <span class="site-name">Harbour Exchange</span>
+        <span class="demo-label">Demo data</span>
+      </div>
+    </div>
+  </header>
+
+  <main class="frame">
+    <section class="overview" aria-labelledby="title">
+      <div class="overview-header">
+        <div>
+          <h1 id="title">Building energy</h1>
+          <p>Harbour Exchange · London</p>
+        </div>
+        <div class="ranges" role="group" aria-label="Time range">
+          <button type="button" data-range="today" aria-pressed="true">Today</button>
+          <button type="button" data-range="week" aria-pressed="false">7 days</button>
+          <button type="button" data-range="month" aria-pressed="false">30 days</button>
+        </div>
+      </div>
+      <dl class="metrics">
+        <div>
+          <dt>Energy used</dt>
+          <dd id="metric-energy">—</dd>
+        </div>
+        <div>
+          <dt>Peak demand</dt>
+          <dd id="metric-peak">—</dd>
+        </div>
+        <div>
+          <dt>Open alerts</dt>
+          <dd id="metric-alerts">—</dd>
+        </div>
+      </dl>
+    </section>
+
+    <section class="demand" aria-labelledby="demand-title">
+      <h2 id="demand-title">Power demand</h2>
+      <p id="resolution">15-minute readings · kW</p>
+      <figure class="demand-figure">
+        <div id="chart" class="chart" tabindex="0" role="group"
+             aria-label="Explore power demand readings" aria-describedby="chart-help">
+          <svg id="demand-plot" role="img" aria-labelledby="chart-title" xmlns="http://www.w3.org/2000/svg">
+            <title id="chart-title">Power demand over time</title>
+            <g id="chart-grid" class="chart-grid" aria-hidden="true"></g>
+            <path id="demand-area" class="demand-area" aria-hidden="true"></path>
+            <path id="demand-line" class="demand-line" aria-hidden="true"></path>
+            <g id="chart-threshold" class="chart-threshold" aria-hidden="true"></g>
+            <g id="chart-cursor" class="chart-cursor" aria-hidden="true" opacity="0">
+              <line id="cursor-line"></line>
+              <circle id="cursor-dot" r="3.5"></circle>
+            </g>
+          </svg>
+          <output id="chart-readout" class="chart-readout" aria-live="polite" hidden></output>
+        </div>
+        <figcaption id="chart-help" class="visually-hidden">
+          Use the left and right arrow keys to move between readings. Use Home and End to jump to the first and last readings.
+        </figcaption>
+      </figure>
+    </section>
+
+    <section class="events" aria-labelledby="events-title">
+      <div class="events-header">
+        <h2 id="events-title">Events</h2>
+        <div class="filters" role="group" aria-label="Event status">
+          <button type="button" data-filter="all" aria-pressed="true">All</button>
+          <button type="button" data-filter="open" aria-pressed="false">Open</button>
+          <button type="button" data-filter="acknowledged" aria-pressed="false">Acknowledged</button>
+        </div>
+      </div>
+      <table role="table">
+        <thead role="rowgroup">
+          <tr role="row">
+            <th scope="col" role="columnheader">Event</th>
+            <th scope="col" role="columnheader">Zone</th>
+            <th scope="col" role="columnheader">Time</th>
+            <th scope="col" role="columnheader">Status</th>
+            <th scope="col" role="columnheader" class="action-header"><span class="visually-hidden">Action</span></th>
+          </tr>
+        </thead>
+        <tbody id="event-rows" role="rowgroup"></tbody>
+      </table>
+      <p id="empty-events" class="empty-events" hidden></p>
+      <p id="confirmation" class="visually-hidden" role="status"></p>
+    </section>
+    <noscript><p>Enable JavaScript to explore readings and acknowledge events.</p></noscript>
+  </main>
+</body>
+</html>

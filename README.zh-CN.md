@@ -1,6 +1,6 @@
 # Liuba UI Skill
 
-把六爸趣学实际采用的网页设计方法整理成一套固定工作流。适用于新建网页、重做已有页面、精修组件，以及把用户选定的设计稿还原成可操作的网页。
+从视觉参考出发，把网页设计、前端实现和浏览器验收串起来。适用于新建网页、页面改版、组件精修和设计稿还原。
 
 [English](README.md)
 
@@ -12,18 +12,36 @@
 4. **浏览器实拍验收。** 从实际入口刷新页面，按相同视口、数据和状态对照设计稿。点通主要操作，核对适用的纠错和返回路径。
 5. **交付。** 提供设计稿、预览入口、实拍与验证过的操作。只要草稿时，交付到设计稿阶段。
 
-[技能说明](SKILL.md)包含局部修改、有现成设计稿和工具不可用时的处理方式。[学习页面案例](references/learning-pages.md)介绍教材书架、活动册和互动课如何套用这套流程。
+[技能说明](SKILL.md)包含局部修改、已有成稿和工具不可用时的处理方式。
+
+## 网页示例
+
+每个示例都包含生成的设计稿、可操作的网页和桌面及手机实拍。[下载源码压缩包](https://github.com/leoliao19911017-stack/liuba-ui-skill/archive/refs/heads/main.zip)，解压后双击各示例目录中的 `index.html` 即可试玩。
+
+### Driftform · 手工陶瓷商品页
+
+挑选釉色和数量、加入购物袋，再查看选中的规格和小计。 [示例文件](examples/driftform/) · [设计稿](examples/driftform/reference.png) · [手机实拍](examples/driftform/mobile.png)
+
+![Driftform 陶瓷商品页的桌面实拍](examples/driftform/desktop.png)
+
+### Daymark · 城市活动目录
+
+按类别缩小活动范围、收藏一项活动，再从收藏列表找回它。 [示例文件](examples/daymark/) · [设计稿](examples/daymark/reference.png) · [手机实拍](examples/daymark/mobile.png)
+
+![Daymark 城市活动目录的桌面实拍](examples/daymark/desktop.png)
+
+### Meterline · 用电监控台
+
+切换时间范围查看对应的用电数据，再从告警列表处理一条记录。 [示例文件](examples/meterline/) · [设计稿](examples/meterline/reference.png) · [手机实拍](examples/meterline/mobile.png)
+
+![Meterline 用电监控台的桌面实拍](examples/meterline/desktop.png)
 
 ## 安装与使用
 
 按 [安装命令](README.md#install-for-codex)安装到 Codex 的 `skills/liuba-ui-skill` 目录，开启新会话后调用。
 
 ```text
-用 $liuba-ui-skill 改版这个课程目录。用我提供的原画出稿并实现，验收从目录进入课程，再返回原书签和滚动位置。
+用 $liuba-ui-skill 改版这个活动目录。沿用我提供的品牌素材，做成可操作的网页，并实测筛选、收藏和返回列表。
 ```
-
-Liuba UI Skill 已接替原 Ultra UI Skill，继续使用原仓库地址。如果本机已安装旧版，可在装好新版后把 `ultra-ui-skill` 目录移出技能搜索目录。
-
-已有原画或品牌素材时优先使用它们。没有指定方向时可以参考[风格预设](references/style-presets.md)。[旧版 Mosaic 案例与风格图册](https://github.com/leoliao19911017-stack/ultra-ui-skill/tree/4edcadb63db05a078fb0b4cb19e670ccfa72b81b)仍可从原提交查看。
 
 [MIT 许可证](LICENSE)

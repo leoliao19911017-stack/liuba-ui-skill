@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="The Rill Pour-over Set by Driftform Ceramics, illustrated as an interactive shop demo.">
+  <title>Rill Pour-over Set | Driftform.</title>
+  <link rel="stylesheet" href="shop.css">
+  <script src="shop.js" defer></script>
+</head>
+<body>
+  <header class="masthead">
+    <span class="wordmark">Driftform.</span>
+    <span class="studio">Ceramics Studio</span>
+    <button class="bag-trigger" type="button" id="open-bag">Bag (0)</button>
+  </header>
+
+  <main class="product">
+    <figure class="product-photo">
+      <img src="rill-terracotta.jpg" alt="A ribbed terracotta pour-over dripper on a round matching carafe in afternoon sunlight." width="840" height="752">
+      <figcaption>01 / Rill in Terracotta</figcaption>
+    </figure>
+
+    <section class="product-info" aria-labelledby="product-name">
+      <h1 id="product-name">Rill Pour-over <br>Set</h1>
+      <p class="price">$84.00</p>
+      <p class="description">A hand-thrown stoneware dripper and carafe for the first quiet cup of the day.</p>
+
+      <form id="order-form">
+        <fieldset class="glaze-choices">
+          <legend>Glaze / <span id="selected-glaze">Terracotta</span></legend>
+          <div class="swatches">
+            <label class="swatch terracotta">
+              <input type="radio" name="glaze" value="Terracotta" checked>
+              <span class="glaze-color" aria-hidden="true"></span>
+              <span class="sr-only">Terracotta</span>
+            </label>
+            <label class="swatch oatmeal">
+              <input type="radio" name="glaze" value="Oatmeal">
+              <span class="glaze-color" aria-hidden="true"></span>
+              <span class="sr-only">Oatmeal</span>
+            </label>
+            <label class="swatch sage">
+              <input type="radio" name="glaze" value="Sage">
+              <span class="glaze-color" aria-hidden="true"></span>
+              <span class="sr-only">Sage</span>
+            </label>
+          </div>
+        </fieldset>
+
+        <div class="order-actions">
+          <div class="stepper" role="group" aria-label="Order quantity">
+            <button id="order-decrease" type="button" aria-label="Decrease quantity" disabled>−</button>
+            <output id="order-quantity" aria-label="Quantity">1</output>
+            <button id="order-increase" type="button" aria-label="Increase quantity">+</button>
+          </div>
+          <button class="primary-action" id="add-to-bag" type="submit">Add to bag</button>
+        </div>
+      </form>
+
+      <details class="care">
+        <summary>Materials &amp; care</summary>
+        <p>Glazed stoneware with a 500&nbsp;ml carafe. Hand wash with warm water and let each piece air-dry before storing.</p>
+      </details>
+    </section>
+  </main>
+
+  <footer>Driftform Ceramics</footer>
+
+  <dialog class="bag-panel" id="bag-panel" aria-labelledby="bag-title">
+    <header class="bag-header">
+      <h2 id="bag-title">Your bag</h2>
+      <button class="close-bag" type="button" id="close-bag" aria-label="Close bag" autofocus>×</button>
+    </header>
+    <p class="bag-status" id="bag-status" role="status"></p>
+    <ul class="bag-items" id="bag-items" aria-label="Bag items"></ul>
+    <div class="bag-total" id="bag-total" hidden>
+      <span>Subtotal</span> <output id="subtotal" aria-label="Subtotal"></output>
+    </div>
+    <button class="keep-shopping primary-action" type="button" id="keep-shopping">Continue browsing</button>
+  </dialog>
+</body>
+</html>

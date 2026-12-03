@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f3f2e9">
+  <title>Daymark — City culture guide</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="style.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <div class="page">
+    <header class="masthead">
+      <a class="wordmark" href="#" aria-label="Daymark home">Daymark.</a>
+      <span class="masthead-caption">City culture guide</span>
+      <a id="saved-link" class="control saved-link" href="#saved">Saved (0)</a>
+    </header>
+    <main>
+      <section id="opening" class="opening" aria-labelledby="main-title">
+        <div class="opening-copy">
+          <h1 id="main-title">Go out.</h1>
+          <p>A field guide to the city after work.</p>
+          <a class="control primary-link" href="#events">Browse events</a>
+        </div>
+        <img class="poster" src="tram.png" width="1536" height="1024" alt="">
+      </section>
+      <section id="events" class="calendar" aria-labelledby="events-title">
+        <header class="calendar-heading">
+          <h2 id="events-title" tabindex="-1">What’s on</h2>
+          <span class="edition">14–27 March</span>
+        </header>
+        <div id="filters" class="filters" role="group" aria-label="Filter events">
+          <button class="control" type="button" data-category="All" aria-pressed="true">All</button>
+          <button class="control" type="button" data-category="Music" aria-pressed="false">Music</button>
+          <button class="control" type="button" data-category="Art" aria-pressed="false">Art</button>
+          <button class="control" type="button" data-category="Film" aria-pressed="false">Film</button>
+          <button class="control" type="button" data-category="Markets" aria-pressed="false">Markets</button>
+        </div>
+        <ul id="event-list" class="event-list" aria-label="Events" role="list">
+          <li class="event" data-category="Music" data-id="night-signals">
+            <time datetime="2025-03-14"><strong>Fri</strong> <span>14 Mar</span></time>
+            <div class="event-info"><h3>Night Signals</h3><p>Signal House</p></div>
+            <span class="category">Music</span>
+          </li>
+          <li class="event" data-category="Art" data-id="soft-structures">
+            <time datetime="2025-03-15"><strong>Sat</strong> <span>15 Mar</span></time>
+            <div class="event-info"><h3>Soft Structures</h3><p>Workshop 6</p></div>
+            <span class="category">Art</span>
+          </li>
+          <li class="event" data-category="Film" data-id="cinema">
+            <time datetime="2025-03-16"><strong>Sun</strong> <span>16 Mar</span></time>
+            <div class="event-info"><h3>Cinema in the Courtyard</h3><p>The Foundry</p></div>
+            <span class="category">Film</span>
+          </li>
+          <li class="event" data-category="Markets" data-id="paper-market">
+            <time datetime="2025-03-20"><strong>Thu</strong> <span>20 Mar</span></time>
+            <div class="event-info"><h3>Paper Market</h3><p>West Arcade</p></div>
+            <span class="category">Markets</span>
+          </li>
+          <li class="event" data-category="Music" data-id="listening-room">
+            <time datetime="2025-03-22"><strong>Sat</strong> <span>22 Mar</span></time>
+            <div class="event-info"><h3>Listening Room</h3><p>The Parlour</p></div>
+            <span class="category">Music</span>
+          </li>
+          <li class="event" data-category="Art" data-id="fourth-wall">
+            <time datetime="2025-03-27"><strong>Thu</strong> <span>27 Mar</span></time>
+            <div class="event-info"><h3>The Fourth Wall</h3><p>Lantern Gallery</p></div>
+            <span class="category">Art</span>
+          </li>
+        </ul>
+        <p id="empty" class="empty" hidden>Save an event using its bookmark button to find it here.</p>
+      </section>
+      <p id="notice" class="visually-hidden" role="status"></p>
+    </main>
+  </div>
+  <template id="bookmark">
+    <button class="control bookmark" type="button" aria-pressed="false">
+      <svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <path d="M4.5 3h15v18L12 16l-7.5 5z"></path>
+      </svg>
+    </button>
+  </template>
+</body>
+</html>
