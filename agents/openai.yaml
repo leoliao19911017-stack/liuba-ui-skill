@@ -1,4 +1,4 @@
 interface:
-  display_name: "Ultra UI Skill"
-  short_description: "Create distinctive, polished UI without generic AI patterns"
-  default_prompt: "Use $ultra-ui-skill to turn this product brief into a distinctive, production-ready UI direction."
+  display_name: "Liuba UI Skill"
+  short_description: "Design, build, and verify reference-led websites"
+  default_prompt: "Use $liuba-ui-skill to turn this reference into a working webpage and verify its key interactions in a browser."

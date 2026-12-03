@@ -1,43 +1,38 @@
 ---
-name: ultra-ui-skill
-description: Use when creating or refining web and app interfaces that risk feeling generic, template-driven, overdecorated, or recognizably AI-generated.
+name: liuba-ui-skill
+description: Use when creating or redesigning a website, refining a visible web component, or implementing an approved visual reference as a working webpage. 适用于新网页、页面改版、界面组件精修及设计稿还原。
 ---
 
-# Ultra UI Skill
+# Liuba UI Skill
 
-## Core principle
+沿用六爸趣学的参考图驱动流程。确定真实入口和首个操作，锁定参考稿，实现网页，再用浏览器实拍和操作验证。纯文案、接口修复或无需设计决策的样式修复，直接处理原任务。
 
-Great UI is opinionated, coherent, and useful. Explore broadly before committing, then subtract aggressively before delivery.
+## 1. 定义范围与首个操作
 
-## Workflow
+从项目实际入口确认路由、内容来源、目标设备、初始状态和已有交互。写清用户打开后的前十秒：先看到什么、在哪操作、操作后得到什么可见或可听的反馈。将首屏最明显的行动留给这个任务。
 
-1. Frame the product, audience, primary task, content, platform, and constraints.
-2. Explore genuinely different directions; do not reskin one familiar layout.
-3. Convert the chosen direction into observable design decisions and explicit avoidances.
-4. Build, capture, and critique the result from an isolated visual context.
-5. Add generated media only when it strengthens meaning or interaction.
-6. Remove anything that does not improve comprehension, action, feedback, or identity.
-7. Verify real content, states, responsive behavior, accessibility, performance, and polish.
+打开用户提供的参考，逐一说明用途。原画确定人物、材质和色彩，页面参考确定布局，现有界面确定真实内容、交互和状态。局部改动先定位组件及共享样式，记录控件行为、周边边界和需要保留的上下文。做交互课、课程目录或原书预览时读 [学习页面案例](references/learning-pages.md)。
 
-## Read only when needed
+## 2. 锁定参考稿
 
-- Read [creative-direction.md](references/creative-direction.md) when candidate directions are converging too early or lack a distinct design thesis.
-- Read [design-critic.md](references/design-critic.md) when reviewing a built interface, screenshot, or prototype and prioritizing revisions.
-- Read [anti-ai-tells.md](references/anti-ai-tells.md) when the result feels generic, template-driven, overdecorated, or recognizably AI-generated.
+- 已有用户选定、可用于还原的成稿时，直接锁定该稿。组件改版只取对应区域，保留周边页面和原有功能。
+- 需要新稿时，按当前技能清单定位并读取 `imagegen-frontend-web`。把认可的原画或品牌样例作为实际图像输入，使用可用的 ImageGen 工具出稿。按实际区块各出一张横向参考图。单个组件算一个区块。明确画面对象、光向、材质、色彩、图文位置及窄屏裁切。
+- 生图不可用时，优先用适配本任务的现有参考，写清采用的图和差异。没有合适图时，先做带实文和素材说明的线框稿。用户要求实现时，继续做可落地的部分，交付时说明参考稿和视觉验证的缺口。
 
-## Completion signals
+锁定参考稿时同时确定真实文案、字号、间距、组件顺序、素材占位和关键状态。替换生成图上的临时文字。为实现准备需要的无字背景、透明物件或原图裁片。没有既定品牌和参考时，可选 [风格预设](references/style-presets.md)。用户只要设计稿时，在此交付参考稿或草稿。
 
-- The direction is clear and recognizable.
-- Content and interaction are easy to understand.
-- Key states have been validated.
-- No high-priority usability issue remains.
-- Further iteration no longer produces high-impact improvements.
+## 3. 还原为可操作网页
 
-## Guardrails
+按当前技能目录使用 `build-web-apps:frontend-app-builder`（Frontend App Builder），沿用项目已有技术栈和组件。工具不可用时采用项目原生实现方式，并在交付中说明。用语义化 HTML 或项目原生组件承载标题、按钮、导航、输入和状态。对照参考稿调整布局与素材，保留真实路由参数、数据、焦点和返回位置。
 
-- Do not impose a framework, model, or vendor; honor the project's existing choices and use only available, authorized tools.
-- Do not trade usability for novelty.
-- Call paid services only when already authorized; never write credentials into code, generated artifacts, or commit history.
-- Use visual references only as quality and atmosphere baselines; do not copy them.
+让反馈对应用户刚做的操作。按适用情况处理加载、空态、出错及重试。为触屏保留足够的操作区域，支持键盘与可见焦点。动效帮助解释状态变化，并提供减少动态效果时的替代。窄屏重新检查阅读顺序、图像裁切和操作位置。
 
-Source inspiration: [How to turn your AI into a world-class designer](https://www.lennysnewsletter.com/p/how-to-turn-your-ai-into-a-world).
+## 4. 从实际入口复验
+
+从实际入口重新载入最终代码，并走到目标路由。改过 SPA 时执行完整刷新，再进入页面，以便加载本轮代码和样式。用真实浏览器截取用户优先的视口，并验证相邻窄屏或项目要求的断点。优先复用现有浏览器会话或使用无界面模式。
+
+固定路由、数据、选中状态和视口，把实拍和参考稿并排检查。现有页面有改前实拍时，也按同条件对照。核对内容、主次、字号与间距、材质、素材裁切和状态。亲自点通主操作与适用的重试、返回恢复、键盘及减少动效路径。修正差异后复拍受影响状态。
+
+## 5. 交付
+
+仅设计时交付参考稿或线框稿和关键设计决定。完成网页实现时，交付参考稿、可访问的预览入口、浏览器实拍和实际验证过的操作，说明仍存在的差异。浏览器不可用时完成可运行的检查，明确实拍和哪些交互尚待验证。
